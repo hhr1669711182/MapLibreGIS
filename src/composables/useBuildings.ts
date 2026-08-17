@@ -95,14 +95,11 @@ function renderBuildingHtml(info: SelectedBuildingInfo): string {
           <div class="bp-subtitle">ID: ${escape(info.id)}</div>
         </div>
       </div>
+      <div class="bp-row"><span>地址</span><span class="bp-v">${info.address_name}</span></div>
       <div class="bp-row"><span>层数</span><span class="bp-v">${info.floors}</span></div>
       <div class="bp-row"><span>高度</span><span class="bp-v">${info.heightMeters} 米</span></div>
-      <div class="bp-row"><span>经度</span><span class="bp-v">${info.lngLat[0].toFixed(5)}</span></div>
-      <div class="bp-row"><span>纬度</span><span class="bp-v">${info.lngLat[1].toFixed(5)}</span></div>
-      <div class="bp-props">
-        <div class="bp-props-title">全部字段</div>
-        <table>${rows}</table>
-      </div>
+      <div class="bp-row"><span>经度</span><span class="bp-v">${info.lngLat[0].toFixed(4)}</span></div>
+      <div class="bp-row"><span>纬度</span><span class="bp-v">${info.lngLat[1].toFixed(4)}</span></div>
     </div>
     <style>
       .building-popup { position: relative; width: 300px; max-height: 320px; overflow-y: auto; box-sizing: border-box;
@@ -198,6 +195,7 @@ function removeBuildingPopup() {
     const id = (props.building_id ?? f.id) as string;
     const floors = parseFloorCount(props.met_upfloors);
     return {
+      ...props,
       id,
       name: (props.short_name as string | undefined) ?? (props.building_id as string | undefined),
       floors,
