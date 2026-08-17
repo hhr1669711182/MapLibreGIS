@@ -105,7 +105,7 @@ function renderBuildingHtml(info: SelectedBuildingInfo): string {
       </div>
     </div>
     <style>
-      .building-popup { position: relative; width: 300px; max-height: 320px; overflow-y: auto;
+      .building-popup { position: relative; width: 300px; max-height: 320px; overflow-y: auto; box-sizing: border-box;
         background: rgba(255,255,255,0.98); border-radius: 8px; padding: 10px 12px 12px;
         box-shadow: 0 4px 20px rgba(0,0,0,0.2); font-size: 12px; color: #1a1a2e; font-family: -apple-system, system-ui, sans-serif; }
       .building-popup .bp-close { position: absolute; top: 4px; right: 6px; border: 0; background: transparent;
